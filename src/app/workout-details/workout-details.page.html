@@ -1,0 +1,127 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-buttons slot="start">
+        <ion-button (click)="goBack()">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-buttons>
+
+    <ion-title>Detalji treninga</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-spinner *ngIf="isLoading"></ion-spinner>
+
+  <ion-card *ngIf="!isLoading && workoutPlan">
+    <ion-card-header>
+      <div class="details-title-row">
+        <h1>{{ workoutPlan.title }}</h1>
+        <span class="details-heart">❤️ {{ workoutPlan.favoriteCount }}</span>
+      </div>
+
+      <div class="details-badge-row">
+        <span class="badge category-badge">{{ workoutPlan.category }}</span>
+
+        <span
+          class="badge"
+          [ngClass]="{
+            'beginner': workoutPlan.difficulty === 'Beginner',
+            'intermediate': workoutPlan.difficulty === 'Intermediate',
+            'advanced': workoutPlan.difficulty === 'Advanced'
+          }">
+          {{ workoutPlan.difficulty }}
+        </span>
+
+        <span class="badge duration-badge">⏱ {{ workoutPlan.duration }} min</span>
+      </div>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>{{ workoutPlan.description }}</p>
+
+        <div class="exercise-section">
+          <h3>Vežbe u treningu</h3>
+
+          <div
+            class="exercise-card"
+            *ngFor="let exercise of workoutPlan.exercises; let i = index">
+
+            <div class="exercise-number">{{ i + 1 }}</div>
+
+            <div class="exercise-info">
+              <h4>{{ exercise.name }}</h4>
+              <p>
+                {{ exercise.sets }} serije × {{ exercise.reps }}
+                • odmor {{ exercise.restSeconds }}s
+              </p>
+            </div>
+          </div>
+
+          <ion-text *ngIf="!workoutPlan.exercises || workoutPlan.exercises.length === 0">
+            <p>Ovaj trening još uvek nema dodate vežbe.</p>
+          </ion-text>
+        </div>
+
+
+      <ion-text *ngIf="!workoutPlan.exercises || workoutPlan.exercises.length === 0">
+        <p>Ovaj trening još uvek nema dodate vežbe.</p>
+      </ion-text>
+
+      <div class="workout-info">
+
+        <div class="info-row">
+          <ion-icon name="person-circle-outline"></ion-icon>
+          <span>{{ workoutPlan.ownerName }}</span>
+        </div>
+
+        <div class="info-row">
+          <ion-icon
+            [name]="workoutPlan.isPublic ? 'globe-outline' : 'lock-closed-outline'">
+          </ion-icon>
+
+          <span>
+            {{ workoutPlan.isPublic === true ? 'Javan trening' : 'Privatan trening' }}
+          </span>
+        </div>
+
+        <div class="info-row">
+          <ion-icon name="heart-outline"></ion-icon>
+          <span>{{ workoutPlan.favoriteCount }} favorita</span>
+        </div>
+
+      </div>
+
+    <ion-button
+      expand="block"
+      [color]="isFavorite ? 'medium' : 'danger'"
+      (click)="onToggleFavorite()">
+
+      {{ isFavorite ? 'Izbaci iz favorita' : 'Dodaj u favorite' }}
+    </ion-button>
+
+      <ion-button
+        *ngIf="!isMyPlan()"
+        expand="block"
+        color="success"
+        (click)="onCopyPlan()">
+        Preuzmi plan
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        [color]="isCompletedToday ? 'success' : 'warning'"
+        (click)="onMarkAsCompleted()">
+
+        {{ isCompletedToday ? 'Trening odrađen danas' : 'Označi kao odrađeno danas' }}
+
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

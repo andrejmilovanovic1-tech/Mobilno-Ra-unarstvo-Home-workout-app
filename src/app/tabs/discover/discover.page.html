@@ -1,0 +1,101 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Discover</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="filters-card">
+
+    <ion-searchbar
+      placeholder="Pretraži trening..."
+      [(ngModel)]="searchTerm"
+      (ionInput)="applyFilters()">
+    </ion-searchbar>
+
+    <ion-item>
+      <ion-label>Kategorija</ion-label>
+      <ion-select [(ngModel)]="selectedCategory" (ionChange)="applyFilters()">
+        <ion-select-option value="All">Sve</ion-select-option>
+        <ion-select-option value="Strength">Strength</ion-select-option>
+        <ion-select-option value="Cardio">Cardio</ion-select-option>
+        <ion-select-option value="Mobility">Mobility</ion-select-option>
+        <ion-select-option value="Full Body">Full Body</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Težina</ion-label>
+      <ion-select [(ngModel)]="selectedDifficulty" (ionChange)="applyFilters()">
+        <ion-select-option value="All">Sve</ion-select-option>
+        <ion-select-option value="Beginner">Beginner</ion-select-option>
+        <ion-select-option value="Intermediate">Intermediate</ion-select-option>
+        <ion-select-option value="Advanced">Advanced</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Sortiranje</ion-label>
+      <ion-select [(ngModel)]="selectedSort" (ionChange)="applyFilters()">
+        <ion-select-option value="newest">Najnovije</ion-select-option>
+        <ion-select-option value="popular">Najpopularnije</ion-select-option>
+        <ion-select-option value="shortest">Najkraće</ion-select-option>
+        <ion-select-option value="longest">Najduže</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+  </div>
+
+  <ion-spinner *ngIf="isLoading"></ion-spinner>
+
+  <div class="cards-container" *ngIf="!isLoading && filteredPlans.length > 0">
+
+    <ion-card
+      *ngFor="let plan of filteredPlans"
+      class="workout-card"
+      [routerLink]="['/tabs/workout-details', plan.id]">
+
+      <ion-card-content>
+
+        <div class="card-top-row">
+          <div class="title-block">
+            <h2>{{ plan.title }}</h2>
+          </div>
+
+          <span class="favorite-count">❤️ {{ plan.favoriteCount }}</span>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge category-badge">{{ plan.category }}</span>
+
+          <span
+            class="badge"
+            [ngClass]="{
+              'beginner': plan.difficulty === 'Beginner',
+              'intermediate': plan.difficulty === 'Intermediate',
+              'advanced': plan.difficulty === 'Advanced'
+            }">
+            {{ plan.difficulty }}
+          </span>
+
+          <span class="badge duration-badge">⏱ {{ plan.duration }} min</span>
+        </div>
+
+        <p class="description">{{ plan.description }}</p>
+
+        <div class="card-footer">
+          <span>👤 {{ plan.ownerName }}</span>
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+  <ion-text *ngIf="!isLoading && filteredPlans.length === 0">
+    <p>Nema trening planova koji odgovaraju pretrazi.</p>
+  </ion-text>
+
+</ion-content>

@@ -1,0 +1,137 @@
+.workout-card {
+  --background: #fff8f0;
+  border: 1px solid #f1e6d7;
+  border-radius: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 12px 30px rgba(85, 62, 38, 0.08);
+  overflow: hidden;
+}
+
+.workout-card ion-card-content {
+  padding: 20px;
+}
+
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.title-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.title-block h2 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 850;
+  color: #2e2e2e;
+}
+
+.workout-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+}
+
+.card-title-row,
+.details-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card-title-row ion-card-title,
+.details-title-row h1 {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.favorite-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-weight: 800;
+  color: #e95c73;
+  margin-top: 4px;
+}
+
+.badge-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.badge {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.category-badge {
+  background: #F7D9B5;
+  color: #B76E22;
+}
+
+.duration-badge {
+  background: #f2eee7;
+  color: #5f5f5f;
+}
+
+.beginner {
+  background: #d8f3dc;
+  color: #2d6a4f;
+}
+
+.intermediate {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.advanced {
+  background: #f4c6c6;
+  color: #8a2f2f;
+}
+
+.description {
+  margin-top: 18px;
+  color: #666;
+  line-height: 1.45;
+  font-size: 14px;
+}
+
+.author {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #777;
+}
+
+.card-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #efe5d8;
+  color: #777;
+  font-size: 13px;
+}
+
+.filters-card {
+  background: #fff8f0;
+  border: 1px solid #f1e6d7;
+  border-radius: 24px;
+  padding: 16px;
+  margin-bottom: 22px;
+  box-shadow: 0 12px 30px rgba(85, 62, 38, 0.07);
+}
+
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

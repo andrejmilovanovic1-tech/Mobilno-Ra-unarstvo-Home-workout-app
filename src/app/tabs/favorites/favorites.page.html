@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Favoriti</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-spinner *ngIf="isLoading"></ion-spinner>
+
+  <ion-list *ngIf="!isLoading && favoritePlans.length > 0">
+    <ion-card
+      *ngFor="let plan of favoritePlans"
+      class="workout-card"
+      [routerLink]="['/tabs/workout-details', plan.id]">
+
+      <ion-card-content>
+
+        <div class="card-top-row">
+          <div class="title-block">
+            <h2>{{ plan.title }}</h2>
+          </div>
+
+          <span class="favorite-count">❤️ {{ plan.favoriteCount }}</span>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge category-badge">{{ plan.category }}</span>
+
+          <span
+            class="badge"
+            [ngClass]="{
+              'beginner': plan.difficulty === 'Beginner',
+              'intermediate': plan.difficulty === 'Intermediate',
+              'advanced': plan.difficulty === 'Advanced'
+            }">
+            {{ plan.difficulty }}
+          </span>
+
+          <span class="badge duration-badge">⏱ {{ plan.duration }} min</span>
+        </div>
+
+        <p class="description">{{ plan.description }}</p>
+
+        <div class="card-footer">
+          <span>👤 {{ plan.ownerName }}</span>
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+  </ion-list>
+
+  <ion-text *ngIf="!isLoading && favoritePlans.length === 0">
+    <p>Još uvek nemaš omiljene treninge.</p>
+  </ion-text>
+
+</ion-content>

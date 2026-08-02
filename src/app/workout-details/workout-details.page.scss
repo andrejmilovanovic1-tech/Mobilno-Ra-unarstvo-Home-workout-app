@@ -1,0 +1,154 @@
+.exercise-section {
+  margin-top: 26px;
+}
+
+.exercise-section h3 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  color: #444;
+}
+
+.exercise-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #FDFDFD;
+  border: 1px solid #F0E7DA;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.exercise-number {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #E89B4A;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.exercise-info h4 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #444;
+}
+
+.exercise-info p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.workout-info {
+  margin-top: 30px;
+  margin-bottom: 34px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #555;
+  font-size: 17px;
+}
+
+.info-row ion-icon {
+  font-size: 22px;
+  color: var(--ion-color-primary);
+}
+
+.details-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.details-title-row h1 {
+  flex: 1;
+  min-width: 0;
+
+  margin: 0;
+
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.08;
+
+  color: #2E2E2E;
+}
+
+.details-heart {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 22px;
+  font-weight: 800;
+  color: #E95C73;
+}
+
+.details-badge-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  margin-bottom: 18px;
+}
+
+.badge {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.category-badge {
+  background: #F7D9B5;
+  color: #B76E22;
+}
+
+.duration-badge {
+  background: #F3EFE8;
+  color: #555;
+}
+
+.beginner {
+  background: #D8F3DC;
+  color: #2D6A4F;
+}
+
+.intermediate {
+  background: #FFF3CD;
+  color: #856404;
+}
+
+.advanced {
+  background: #F8D7DA;
+  color: #842029;
+}
+
+ion-button {
+  --color: white;
+  --border-radius: 16px;
+  font-weight: 700;
+  min-height: 50px;
+}
+
+ion-toolbar{
+
+--color:#2E2E2E;
+
+}
+
+ion-back-button{
+
+color:#E89B4A;
+
+}

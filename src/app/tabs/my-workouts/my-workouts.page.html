@@ -1,0 +1,181 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Moji treninzi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2>{{ editingPlanId ? 'Izmeni trening plan' : 'Kreiraj trening plan' }}</h2>
+
+  <ion-button expand="block" (click)="toggleForm()">
+    {{ isFormVisible ? 'Sakrij formu' : 'Dodaj novi trening plan' }}
+  </ion-button>
+
+  <div *ngIf="isFormVisible" class="form-card">
+    <form #planForm="ngForm" (ngSubmit)="onCreatePlan(planForm)">
+
+      <ion-item>
+        <ion-label position="floating">Naziv treninga</ion-label>
+        <ion-input type="text" name="title" ngModel required></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Opis treninga</ion-label>
+        <ion-textarea name="description" ngModel required></ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Težina</ion-label>
+        <ion-select name="difficulty" ngModel required>
+          <ion-select-option value="Beginner">Beginner</ion-select-option>
+          <ion-select-option value="Intermediate">Intermediate</ion-select-option>
+          <ion-select-option value="Advanced">Advanced</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Kategorija</ion-label>
+        <ion-select name="category" ngModel required>
+          <ion-select-option value="Strength">Strength</ion-select-option>
+          <ion-select-option value="Cardio">Cardio</ion-select-option>
+          <ion-select-option value="Mobility">Mobility</ion-select-option>
+          <ion-select-option value="Full Body">Full Body</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Trajanje u minutima</ion-label>
+        <ion-input type="number" name="duration" ngModel required></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Javan plan</ion-label>
+        <ion-toggle name="isPublic" [(ngModel)]="isPublicDefault"></ion-toggle>
+      </ion-item>
+
+      <h3>Vežbe</h3>
+
+      <ion-card *ngFor="let exercise of exercises; let i = index">
+        <ion-card-content>
+
+          <ion-item>
+            <ion-label position="floating">Naziv vežbe</ion-label>
+            <ion-input [(ngModel)]="exercise.name" name="exerciseName{{ i }}"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Broj serija</ion-label>
+            <ion-input type="number" [(ngModel)]="exercise.sets" name="exerciseSets{{ i }}"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Ponavljanja / trajanje</ion-label>
+            <ion-input [(ngModel)]="exercise.reps" name="exerciseReps{{ i }}"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Odmor u sekundama</ion-label>
+            <ion-input type="number" [(ngModel)]="exercise.restSeconds" name="exerciseRest{{ i }}"></ion-input>
+          </ion-item>
+
+          <ion-button
+            expand="block"
+            color="danger"
+            fill="clear"
+            type="button"
+            (click)="removeExercise(i)">
+            Ukloni vežbu
+          </ion-button>
+
+        </ion-card-content>
+      </ion-card>
+
+      <ion-button expand="block" fill="outline" type="button" (click)="addExercise()">
+        Dodaj vežbu
+      </ion-button>
+
+      <ion-button expand="block" type="submit" [disabled]="!planForm.valid">
+        {{ editingPlanId ? 'Ažuriraj trening plan' : 'Sačuvaj trening plan' }}
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="clear"
+        color="medium"
+        type="button"
+        (click)="cancelEdit(planForm)">
+        Otkaži
+      </ion-button>
+
+    </form>
+  </div>
+
+  <h2>Moji kreirani planovi</h2>
+
+  <ion-spinner *ngIf="isLoading"></ion-spinner>
+
+  <div class="cards-container" *ngIf="!isLoading && myWorkoutPlans.length > 0">
+
+    <ion-card
+      *ngFor="let plan of myWorkoutPlans"
+      class="workout-card"
+      (click)="openWorkout(plan)">
+
+      <ion-card-content>
+
+        <div class="card-top-row">
+          <div class="title-block">
+            <h2>{{ plan.title }}</h2>
+          </div>
+
+          <span class="favorite-count">❤️ {{ plan.favoriteCount }}</span>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge category-badge">{{ plan.category }}</span>
+
+          <span
+            class="badge"
+            [ngClass]="{
+              'beginner': plan.difficulty === 'Beginner',
+              'intermediate': plan.difficulty === 'Intermediate',
+              'advanced': plan.difficulty === 'Advanced'
+            }">
+            {{ plan.difficulty }}
+          </span>
+
+          <span class="badge duration-badge">⏱ {{ plan.duration }} min</span>
+        </div>
+
+        <p class="description">{{ plan.description }}</p>
+
+        <div class="card-footer">
+          <span>{{ plan.isPublic ? '🌍 Javan plan' : '🔒 Privatan plan' }}</span>
+        </div>
+
+        <ion-button
+          expand="block"
+          color="danger"
+          (click)="onDeletePlan(plan.id); $event.stopPropagation()">
+          Obriši plan
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          color="medium"
+          (click)="onEditPlan(plan); $event.stopPropagation()">
+          Izmeni plan
+        </ion-button>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+  <ion-text *ngIf="!isLoading && myWorkoutPlans.length === 0">
+    <p>Još uvek nisi kreirao nijedan trening plan.</p>
+  </ion-text>
+
+</ion-content>

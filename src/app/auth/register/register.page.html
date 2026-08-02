@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Registracija</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="auth-container">
+    <h1>Kreiraj nalog</h1>
+    <p>Registruj se kako bi mogao da kreiraš i pratiš trening planove.</p>
+
+    <form #registerForm="ngForm" (ngSubmit)="onRegister(registerForm)">
+  <ion-item>
+    <ion-label position="floating">Ime korisnika</ion-label>
+    <ion-input
+      type="text"
+      name="username"
+      ngModel
+      required>
+    </ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Email</ion-label>
+    <ion-input
+      type="email"
+      name="email"
+      ngModel
+      required>
+    </ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Lozinka</ion-label>
+    <ion-input
+      type="password"
+      name="password"
+      ngModel
+      required
+      minlength="6">
+    </ion-input>
+  </ion-item>
+
+  <ion-button
+    expand="block"
+    class="ion-margin-top"
+    type="submit"
+    [disabled]="!registerForm.valid">
+    Registruj se
+  </ion-button>
+</form>
+
+    <ion-button fill="clear" expand="block" routerLink="/login">
+      Već imaš nalog? Prijavi se
+    </ion-button>
+  </div>
+
+</ion-content>
